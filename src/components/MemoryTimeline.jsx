@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Film, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MEMORIES, MEMORY_VIDEOS } from '../data/birthdayData';
+import { playBubbleSound, playPhotoSwitchSound } from '../utils/bubbleSound';
 
 function LazyMemoryImage({ src, alt }) {
   const [loaded, setLoaded] = useState(false);
@@ -67,8 +68,14 @@ export default function MemoryTimeline({ onVideoPlay }) {
     if (selectedIndex === null) return;
     const handleKey = (e) => {
       if (e.key === 'Escape') setSelectedIndex(null);
-      if (e.key === 'ArrowRight') setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
-      if (e.key === 'ArrowLeft') setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
+      if (e.key === 'ArrowRight') {
+        playPhotoSwitchSound('next');
+        setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        playPhotoSwitchSound('prev');
+        setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -93,7 +100,10 @@ export default function MemoryTimeline({ onVideoPlay }) {
           <motion.button
             key={item.id}
             type="button"
-            onClick={() => setSelectedIndex(index)}
+            onClick={() => {
+              playBubbleSound();
+              setSelectedIndex(index);
+            }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
@@ -207,18 +217,22 @@ export default function MemoryTimeline({ onVideoPlay }) {
                 <button
                   type="button"
                   aria-label="Ảnh trước"
-                  onClick={() =>
-                    setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length)
-                  }
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
+                  onClick={() => {
+                    playPhotoSwitchSound('prev');
+                    setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
+                  }}
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
                   aria-label="Ảnh tiếp theo"
-                  onClick={() => setSelectedIndex((prev) => (prev + 1) % MEMORIES.length)}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
+                  onClick={() => {
+                    playPhotoSwitchSound('next');
+                    setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
+                  }}
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>

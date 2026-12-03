@@ -17,6 +17,16 @@
   body {
     overflow-x: hidden;
     caret-color: #0284C7;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   /* Custom scrollbar matching Crystal Blue palette */

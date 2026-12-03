@@ -3,6 +3,7 @@ import { Heart } from 'lucide-react';
 import { useState } from 'react';
 import birthdayLetterImg from '../assets/birthday-letter.png';
 import { RECIPIENT, WISH_LETTER } from '../data/birthdayData';
+import { playPaperOpenSound } from '../utils/paperSound';
 
 export default function WishCard() {
   const [opened, setOpened] = useState(false);
@@ -29,8 +30,11 @@ export default function WishCard() {
             </p>
             <button
               type="button"
-              onClick={() => setOpened(true)}
-              className="mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#E11D48] px-7 py-3 text-base font-semibold text-white shadow-[0_12px_28px_rgba(225,29,72,0.26)] transition-all hover:bg-[#BE123C] active:scale-[0.98]"
+              onClick={() => {
+                playPaperOpenSound();
+                setOpened(true);
+              }}
+              className="mt-7 inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#E11D48] px-7 py-3 text-base font-semibold text-white shadow-[0_12px_28px_rgba(225,29,72,0.26)] transition-all hover:bg-[#BE123C] active:scale-[0.98]"
             >
               <Heart className="h-4 w-4" />
               <span>Đọc lời chúc</span>
