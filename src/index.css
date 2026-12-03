@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Dancing Script', cursive;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0B0D21;
+    color: #FEFCE8;
+  }
+
+  body {
+    overflow-x: hidden;
+    caret-color: #FBBF24;
+  }
+
+  /* Custom scrollbar matching Cosmic Sagittarius palette */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0D21;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(165, 180, 252, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(251, 191, 36, 0.45);
+  }
+
+  :focus-visible {
+    outline: 2px solid #FBBF24;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 1.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-flicker {
+    animation: none;
+  }
+}
