@@ -27,9 +27,39 @@ function LazyMemoryImage({ src, alt }) {
   );
 }
 
+const SLIDE_VARIANTS = {
+  enter: (dir) => ({
+    x: dir > 0 ? '100%' : '-100%',
+    opacity: 0.35,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+  },
+  exit: (dir) => ({
+    x: dir > 0 ? '-100%' : '100%',
+    opacity: 0.35,
+  }),
+};
+
 export default function MemoryTimeline({ onVideoPlay }) {
-  const [selectedIndex, setSelectedIndex] = useState(null);
+  const [[selectedIndex, direction], setSlide] = useState([null, 0]);
   const boostedVideosRef = useRef(new WeakMap());
+
+  const openPhoto = (index) => {
+    playBubbleSound();
+    setSlide([index, 0]);
+  };
+
+  const closePhoto = () => setSlide([null, 0]);
+
+  const paginate = (newDir) => {
+    playPhotoSwitchSound(newDir > 0 ? 'next' : 'prev');
+    setSlide(([prev]) => {
+      if (prev === null) return [null, 0];
+      return [(prev + newDir + MEMORIES.length) % MEMORIES.length, newDir];
+    });
+  };
 
   const handleVideoPlay = (e) => {
     onVideoPlay?.();
@@ -67,15 +97,9 @@ export default function MemoryTimeline({ onVideoPlay }) {
   useEffect(() => {
     if (selectedIndex === null) return;
     const handleKey = (e) => {
-      if (e.key === 'Escape') setSelectedIndex(null);
-      if (e.key === 'ArrowRight') {
-        playPhotoSwitchSound('next');
-        setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
-      }
-      if (e.key === 'ArrowLeft') {
-        playPhotoSwitchSound('prev');
-        setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
-      }
+      if (e.key === 'Escape') closePhoto();
+      if (e.key === 'ArrowRight') paginate(1);
+      if (e.key === 'ArrowLeft') paginate(-1);
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -100,10 +124,7 @@ export default function MemoryTimeline({ onVideoPlay }) {
           <motion.button
             key={item.id}
             type="button"
-            onClick={() => {
-              playBubbleSound();
-              setSelectedIndex(index);
-            }}
+            onClick={() => openPhoto(index)}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
@@ -177,21 +198,19 @@ export default function MemoryTimeline({ onVideoPlay }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedIndex(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C2D48]/75 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/80 bg-white/95 shadow-[0_28px_70px_rgba(12,45,72,0.35)]"
             >
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedIndex(null);
+                  closePhoto();
                 }}
                 aria-label="Đóng ảnh"
                 className="absolute top-3 right-3 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#0C2D48] shadow-md transition-colors hover:bg-[#0284C7] hover:text-white"
@@ -199,48 +218,56 @@ export default function MemoryTimeline({ onVideoPlay }) {
                 <X className="h-5 w-5" />
               </button>
 
-              <motion.div
-                key={activePhoto.id}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.25}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -55) {
-                    playPhotoSwitchSound('next');
-                    setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
-                  } else if (info.offset.x > 55) {
-                    playPhotoSwitchSound('prev');
-                    setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
-                  }
-                }}
-                initial={{ opacity: 0.5 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.22 }}
-                className="relative flex max-h-[72dvh] w-full cursor-grab touch-pan-y items-center justify-center overflow-hidden bg-[#0C2D48]/15 active:cursor-grabbing"
-              >
+              <div className="relative h-[62dvh] w-full overflow-hidden bg-[#0C2D48] sm:h-[70dvh]">
+                {/* Static blurred backdrop prevents any white gap during swipe */}
                 <img
                   src={activePhoto.src}
                   alt=""
                   aria-hidden="true"
                   draggable={false}
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl saturate-125"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl saturate-125 transition-opacity duration-300"
                 />
-                <img
-                  src={activePhoto.src}
-                  alt={activePhoto.alt}
-                  draggable={false}
-                  className="relative z-10 max-h-[72dvh] w-full select-none object-contain"
-                />
-              </motion.div>
+
+                <AnimatePresence initial={false} custom={direction} mode="popLayout">
+                  <motion.div
+                    key={activePhoto.id}
+                    custom={direction}
+                    variants={SLIDE_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{
+                      x: { type: 'spring', stiffness: 320, damping: 32 },
+                      opacity: { duration: 0.2 },
+                    }}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.18}
+                    onDragEnd={(_, { offset, velocity }) => {
+                      const swipePower = Math.abs(offset.x) * velocity.x;
+                      if (offset.x < -45 || swipePower < -4500) {
+                        paginate(1);
+                      } else if (offset.x > 45 || swipePower > 4500) {
+                        paginate(-1);
+                      }
+                    }}
+                    className="absolute inset-0 z-10 flex cursor-grab touch-pan-y items-center justify-center active:cursor-grabbing"
+                  >
+                    <img
+                      src={activePhoto.src}
+                      alt={activePhoto.alt}
+                      draggable={false}
+                      className="max-h-full max-w-full select-none object-contain"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
               <div className="flex items-center justify-center gap-3 p-4">
                 <button
                   type="button"
                   aria-label="Ảnh trước"
-                  onClick={() => {
-                    playPhotoSwitchSound('prev');
-                    setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
-                  }}
+                  onClick={() => paginate(-1)}
                   className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -248,10 +275,7 @@ export default function MemoryTimeline({ onVideoPlay }) {
                 <button
                   type="button"
                   aria-label="Ảnh tiếp theo"
-                  onClick={() => {
-                    playPhotoSwitchSound('next');
-                    setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
-                  }}
+                  onClick={() => paginate(1)}
                   className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
                 >
                   <ChevronRight className="h-5 w-5" />
