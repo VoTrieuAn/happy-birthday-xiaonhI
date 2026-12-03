@@ -1,6 +1,17 @@
+import img6337 from '../assets/images/IMG_6337.png';
+import img6338 from '../assets/images/IMG_6338.png';
+import img6339 from '../assets/images/IMG_6339.png';
+import img6340 from '../assets/images/IMG_6340.png';
+import img6342 from '../assets/images/IMG_6342.png';
+import img6343 from '../assets/images/IMG_6343.jpg';
+import img6344 from '../assets/images/IMG_6344.png';
+import img6345 from '../assets/images/IMG_6345.jpg';
+import img6346 from '../assets/images/IMG_6346.jpg';
+import videoDance from '../assets/images/video-dance.mp4';
+
 /**
  * Cấu hình nội dung trang web chúc mừng sinh nhật.
- * Bạn có thể chỉnh sửa tên, lời chúc hoặc thay thế đường dẫn ảnh/nhạc tại đây.
+ * Bạn có thể chỉnh sửa tên, lời chúc hoặc thay thế ảnh/video tại đây.
  */
 
 export const RECIPIENT = {
@@ -10,77 +21,116 @@ export const RECIPIENT = {
   displayDate: '05.12.2005',
   zodiac: 'Nhân Mã',
   heroSubtitle:
-    'Cô gái Nhân Mã mang ánh nắng tháng Mười Hai — luôn rạng rỡ, tự do và hết mình với từng khoảnh khắc thanh xuân.',
+    'Cô gái tri kỉ của tôi trong Nghịch Thủy Hàn hãy luôn rạng rỡ, tự do và hết mình với từng khoảnh khắc tuổi trẻ không chỉ trong game mà còn ở ngoài cuộc sống nữa nhé.',
 };
 
 export const GATE_MESSAGES = {
-  wrongName: 'Nhi nhập họ tên đầy đủ nhé!!',
-  wrongDate: 'Nhi nhập lại ngày tháng năm sinh nhé',
+  emptyBoth: 'Vui lòng nhập đầy đủ thông tin!',
+  wrongName: 'Vui lòng nhập họ tên đầy đủ nhé!',
+  wrongDate: 'Nhập lại ngày tháng năm sinh nhé!',
   stranger:
-    'Trang này chỉ dành cho mình bạn không dành cho ai khác đâu nên là đừng cố thử nhé!',
+    'Trang này chỉ dành cho mình Nhi không dành cho ai khác đâu nên là đừng cố thử nhé!',
 };
 
 /**
- * Danh sách ảnh kỷ niệm hiển thị trong MemoryTimeline.
- * Để dùng ảnh cá nhân: chép ảnh vào thư mục public/images/ và đổi src thành '/images/ten-anh.jpg'.
+ * Danh sách ảnh kỷ niệm trong Nghịch Thủy Hàn hiển thị trong MemoryTimeline.
  */
 export const MEMORIES = [
   {
     id: 'm1',
-    src: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80',
-    alt: 'Ánh đèn lung linh ngày sinh nhật',
-    date: 'Tháng 12 • Khởi đầu rực rỡ',
-    caption: 'Khoảnh khắc mọi ánh đèn đều thắp lên để chúc mừng tuổi mới thật rực rỡ.',
-    tilt: -2,
+    src: img6345,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 1',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 01',
+    caption: 'Bức ảnh đầu tiên mở ra chuỗi kỷ niệm thật đẹp cùng nhau trong thế giới Nghịch Thủy Hàn.',
+    tilt: -1.5,
   },
   {
     id: 'm2',
-    src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
-    alt: 'Chuyến đi biển tự do',
-    date: 'Mùa hè • Những chuyến đi',
-    caption: 'Tâm hồn Nhân Mã luôn thuộc về bầu trời rộng mở, biển xanh và những hành trình mới.',
+    src: img6337,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 2',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 02',
+    caption: 'Những ngày cùng nhau dạo bước giang hồ, ngắm cảnh và lưu lại từng khung hình thật đẹp.',
     tilt: 1.5,
   },
   {
     id: 'm3',
-    src: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80',
-    alt: 'Bánh kem và những điều ước',
-    date: '05.12 • Điều ước tuổi mới',
-    caption: 'Mỗi ngọn nến là một ước mơ đẹp — mong mọi điều Nhi mong cầu đều dịu dàng thành hiện thực.',
-    tilt: -1.5,
+    src: img6338,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 3',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 03',
+    caption: 'Không chỉ là một tựa game, mà là nơi có thật nhiều tiếng cười và những buổi tối đáng nhớ.',
+    tilt: -2,
   },
   {
     id: 'm4',
-    src: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80',
-    alt: 'Bầu trời đêm đầy sao',
-    date: 'Đêm sao • Chòm sao Nhân Mã',
-    caption: 'Giữa hàng vạn vì sao trên bầu trời tháng 12, luôn có một ngôi sao sáng nhất dành riêng cho Nhi.',
-    tilt: 2,
+    src: img6339,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 4',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 04',
+    caption: 'Cùng nhau tạo dáng chụp ảnh giữa khung cảnh cổ trang lung linh.',
+    tilt: 1.5,
   },
   {
     id: 'm5',
-    src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',
-    alt: 'Tiếng cười bên những người thương',
-    date: 'Thanh xuân • Niềm vui giản đơn',
-    caption: 'Chúc Nhi lúc nào cũng giữ được nụ cười tươi tắn và nguồn năng lượng ấm áp như thế.',
-    tilt: -1,
+    src: img6340,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 5',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 05',
+    caption: 'Dù bận rộn đến đâu, cứ gặp nhau trong game là lại thấy vui và nhẹ nhõm hẳn.',
+    tilt: -1.5,
   },
   {
     id: 'm6',
-    src: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
-    alt: 'Những đóa hoa rực rỡ',
-    date: 'Tuổi mới • Ngập tràn yêu thương',
-    caption: 'Một năm mới bình an, tự tin bước đi trên con đường mình chọn và luôn được yêu thương thật nhiều.',
+    src: img6342,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 6',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 06',
+    caption: 'Một góc kỷ niệm thật ấm áp — mong rằng chúng ta sẽ còn thêm nhiều khoảnh khắc như thế.',
+    tilt: 2,
+  },
+  {
+    id: 'm7',
+    src: img6344,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 7',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 07',
+    caption: 'Lưu giữ lại thanh xuân rực rỡ tuổi 21 cùng cô nàng Nhân Mã 05.12.',
     tilt: 1.5,
+  },
+  {
+    id: 'm8',
+    src: img6343,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 8',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 08',
+    caption: 'Thêm một bức hình nữa để album sinh nhật của Nhi luôn đầy ắp tiếng cười và niềm vui.',
+    tilt: -1,
+  },
+  {
+    id: 'm9',
+    src: img6346,
+    alt: 'Khoảnh khắc cùng chơi Nghịch Thủy Hàn 9',
+    date: 'Nghịch Thủy Hàn • Kỷ niệm 09',
+    caption: 'Khoảnh khắc thật đẹp lưu giữ lại tuổi mới rực rỡ của Nhi.',
+    tilt: 1.5,
+  },
+];
+
+/**
+ * Danh sách video kỷ niệm.
+ * Bạn có thể thêm video mới vào src/assets/images/ rồi import và thêm object vào mảng này.
+ */
+export const MEMORY_VIDEOS = [
+  {
+    id: 'v1',
+    src: videoDance,
+    poster: img6338,
+    title: 'Điệu nhảy kỷ niệm trong Nghịch Thủy Hàn',
+    caption: 'Một đoạn video nhỏ lưu lại khoảnh khắc cực vui của tụi mình.',
   },
 ];
 
 export const WISH_LETTER = {
   title: 'Gửi Nguyễn Yến Nhi,',
   paragraphs: [
-    'Chúc mừng sinh nhật cô gái Nhân Mã sinh ngày 05/12/2005! Cảm ơn vì sự xuất hiện của Nhi đã mang đến thật nhiều tiếng cười, sự ấm áp và nguồn năng lượng tích cực cho những người xung quanh.',
+    'Chúc mừng sinh nhật cô gái Nhân Mã tháng 12! Cảm ơn vì sự xuất hiện của Nhi đã mang đến làn gió mới cho việc chơi game của An, đó là một sự ấm áp và cũng là nguồn năng lượng tích cực giúp An chăm chỉ online game không bị mấy ông chú dí kpi nữa.',
     'Bước sang tuổi mới, chúc Nhi luôn giữ vững ngọn lửa nhiệt huyết, đôi chân không ngại khám phá những chân trời mới và trái tim luôn bình yên, hạnh phúc.',
     'Mong rằng mọi dự định Nhi ấp ủ sẽ đều nở hoa rực rỡ, mỗi ngày trôi qua đều có lý do để mỉm cười thật tươi.',
+    'Lời thú tội, món quà này An chuẩn bị cũng khá vội do thời gian khá gấp nên không thể tránh sẽ có những sai sót, mong rằng Nhi sẽ bỏ qua và thích nó nhé. Sinh nhật vui vẻ!'
   ],
   signature: 'Chúc mừng sinh nhật thật vui vẻ!',
 };

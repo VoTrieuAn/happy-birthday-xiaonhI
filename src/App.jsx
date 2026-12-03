@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, useState } from 'react';
 import BirthdayGate from './components/BirthdayGate';
+import FireworkButton from './components/FireworkButton';
 import GiftIntro from './components/GiftIntro';
 import HeroSection from './components/HeroSection';
 import InteractiveCake from './components/InteractiveCake';
@@ -25,10 +26,15 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-dvh bg-[#0B0D21] text-[#FEFCE8]">
+    <div className="relative min-h-dvh bg-[#E0F7FA] text-[#0C2D48]">
       <StarfieldBackground />
 
-      {stage !== 'gate' && <MusicPlayer ref={musicRef} />}
+      {stage !== 'gate' && (
+        <>
+          <FireworkButton />
+          <MusicPlayer ref={musicRef} />
+        </>
+      )}
 
       <AnimatePresence mode="wait">
         {stage === 'gate' && (
@@ -64,10 +70,10 @@ export default function App() {
           >
             <HeroSection />
             <InteractiveCake />
-            <MemoryTimeline />
+            <MemoryTimeline onVideoPlay={() => musicRef.current?.stop()} />
             <WishCard />
 
-            <footer className="relative z-10 border-t border-white/10 py-8 text-center text-xs text-[#A5B4FC]/80 sm:text-sm">
+            <footer className="relative z-10 border-t border-[#0284C7]/15 py-8 text-center text-xs text-[#0369A1] sm:text-sm">
               Dành tặng {RECIPIENT.fullName} • {RECIPIENT.displayDate}
             </footer>
           </motion.main>

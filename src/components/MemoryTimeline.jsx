@@ -1,10 +1,44 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { MEMORIES } from '../data/birthdayData';
+import { ChevronLeft, ChevronRight, Film, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { MEMORIES, MEMORY_VIDEOS } from '../data/birthdayData';
 
-export default function MemoryTimeline() {
+export default function MemoryTimeline({ onVideoPlay }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
+  const boostedVideosRef = useRef(new WeakMap());
+
+  const handleVideoPlay = (e) => {
+    onVideoPlay?.();
+    const videoEl = e.currentTarget;
+    videoEl.volume = 1.0;
+
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      let entry = boostedVideosRef.current.get(videoEl);
+      if (!entry) {
+        const ctx = new AudioCtx();
+        const source = ctx.createMediaElementSource(videoEl);
+        const gainNode = ctx.createGain();
+        gainNode.gain.value = 2.8;
+
+        const compressor = ctx.createDynamicsCompressor();
+        source.connect(gainNode);
+        gainNode.connect(compressor);
+        compressor.connect(ctx.destination);
+
+        entry = { ctx };
+        boostedVideosRef.current.set(videoEl, entry);
+      }
+
+      if (entry.ctx.state === 'suspended') {
+        entry.ctx.resume().catch(() => {});
+      }
+    } catch {
+      // Fallback to native video volume if Web Audio API is unavailable
+    }
+  };
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -22,16 +56,16 @@ export default function MemoryTimeline() {
   return (
     <section className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
       <div className="mb-10 text-center sm:mb-14">
-        <h2 className="font-display text-4xl font-bold text-[#FEFCE8] sm:text-5xl">
+        <h2 className="font-display text-4xl font-bold text-[#0C2D48] sm:text-5xl">
           Những mảnh ghép kỷ niệm
         </h2>
-        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#E2D9F3] sm:text-base">
-          Chạm vào từng bức ảnh để xem lại những khoảnh khắc thật đẹp cùng lời nhắn nhé.
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[#1E4E68] sm:text-base">
+          Chạm vào từng bức ảnh để xem lại những khoảnh khắc thật đẹp.
         </p>
       </div>
 
-      {/* Responsive Polaroid Grid: 1 col mobile -> 2 cols tablet -> 3 cols desktop */}
-      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      {/* Responsive Polaroid Masonry: preserves full portrait & landscape photos without cropping */}
+      <div className="columns-1 gap-7 space-y-7 sm:columns-2 lg:columns-3 lg:gap-8 lg:space-y-8">
         {MEMORIES.map((item, index) => (
           <motion.button
             key={item.id}
@@ -43,26 +77,71 @@ export default function MemoryTimeline() {
             transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
             whileHover={{ y: -6, rotate: 0 }}
             style={{ rotate: `${item.tilt}deg` }}
-            className="group flex flex-col rounded-2xl border border-white/15 bg-[#FEFCE8] p-3.5 pb-5 text-left shadow-[0_18px_40px_rgba(0,0,0,0.45)] transition-shadow hover:shadow-[0_24px_50px_rgba(251,191,36,0.2)]"
+            className="group flex w-full break-inside-avoid flex-col rounded-2xl border border-white/90 bg-white/95 p-3 pb-5 text-left shadow-[0_18px_40px_rgba(14,116,144,0.16)] transition-shadow hover:shadow-[0_24px_50px_rgba(2,132,199,0.24)]"
           >
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#16193B]">
+            <div className="w-full overflow-hidden rounded-xl bg-[#E0F2FE]">
               <img
                 src={item.src}
                 alt={item.alt}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
               />
-            </div>
-            <div className="mt-3.5 px-1">
-              <p className="text-xs font-semibold tracking-wide text-[#9A3412]">
-                {item.date}
-              </p>
-              <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#1E1B4B]">
-                {item.caption}
-              </p>
             </div>
           </motion.button>
         ))}
+      </div>
+
+      {/* Dedicated Video Section */}
+      <div className="mt-16 sm:mt-20">
+        <div className="mb-8 text-center">
+          <h3 className="font-display text-3xl font-bold text-[#0C2D48] sm:text-4xl">
+            Thước phim kỷ niệm
+          </h3>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#1E4E68] sm:text-base">
+            Nhảy múa cùng nhau trong Nghịch Thủy Hàn.
+          </p>
+        </div>
+
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6">
+          {MEMORY_VIDEOS.map((video) => (
+            <motion.div
+              key={video.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5 }}
+              className="overflow-hidden rounded-3xl border border-white/80 bg-white/75 p-3 shadow-[0_24px_60px_rgba(14,116,144,0.16)] backdrop-blur-md sm:p-4"
+            >
+              <div className="aspect-video w-full overflow-hidden rounded-2xl bg-[#0C2D48]">
+                {video.src ? (
+                  <video
+                    src={video.src}
+                    poster={video.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onPlay={handleVideoPlay}
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#BAE6FD]">
+                    <Film className="h-8 w-8 text-[#38BDF8]" />
+                    <span className="text-sm">Khu vực chờ thêm video kỷ niệm</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="px-2 pt-4 pb-2">
+                <h4 className="text-base font-semibold text-[#0284C7] sm:text-lg">
+                  {video.title}
+                </h4>
+                <p className="mt-1 text-sm leading-relaxed text-[#1E4E68]">
+                  {video.caption}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       {/* Lightbox */}
@@ -73,62 +152,60 @@ export default function MemoryTimeline() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedIndex(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D21]/90 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C2D48]/75 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#16193B] shadow-[0_28px_70px_rgba(0,0,0,0.65)]"
+              className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/80 bg-white/95 shadow-[0_28px_70px_rgba(12,45,72,0.35)]"
             >
               <button
                 type="button"
-                onClick={() => setSelectedIndex(null)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedIndex(null);
+                }}
                 aria-label="Đóng ảnh"
-                className="absolute top-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#0B0D21]/75 text-[#FEFCE8] transition-colors hover:bg-[#FBBF24] hover:text-[#0B0D21]"
+                className="absolute top-3 right-3 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#0C2D48] shadow-md transition-colors hover:bg-[#0284C7] hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="aspect-[4/3] w-full bg-[#0B0D21]">
+              <div className="relative flex max-h-[72dvh] w-full items-center justify-center overflow-hidden bg-[#0C2D48]/15">
+                <img
+                  src={activePhoto.src}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl saturate-125"
+                />
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="h-full w-full object-cover"
+                  className="relative z-10 max-h-[72dvh] w-full object-contain"
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
-                <div>
-                  <p className="text-xs font-semibold text-[#FBBF24] sm:text-sm">
-                    {activePhoto.date}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#FEFCE8] sm:text-base">
-                    {activePhoto.caption}
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label="Ảnh trước"
-                    onClick={() =>
-                      setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length)
-                    }
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FEFCE8] transition-colors hover:border-[#FBBF24] hover:text-[#FBBF24]"
-                  >
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Ảnh tiếp theo"
-                    onClick={() => setSelectedIndex((prev) => (prev + 1) % MEMORIES.length)}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#FEFCE8] transition-colors hover:border-[#FBBF24] hover:text-[#FBBF24]"
-                  >
-                    <ChevronRight className="h-5 w-5" />
-                  </button>
-                </div>
+              <div className="flex items-center justify-center gap-3 p-4">
+                <button
+                  type="button"
+                  aria-label="Ảnh trước"
+                  onClick={() =>
+                    setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length)
+                  }
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Ảnh tiếp theo"
+                  onClick={() => setSelectedIndex((prev) => (prev + 1) % MEMORIES.length)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#7DD3FC] text-[#0C2D48] transition-colors hover:border-[#0284C7] hover:text-[#0284C7]"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
               </div>
             </motion.div>
           </motion.div>

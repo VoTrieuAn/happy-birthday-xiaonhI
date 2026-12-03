@@ -1,10 +1,13 @@
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
-import { Gift, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import giftBoxImg from '../assets/gift-box.png';
 import { RECIPIENT } from '../data/birthdayData';
+import { playFireworkSound } from '../utils/fireworkSound';
 
 export default function GiftIntro({ onOpenGift }) {
   const handleOpen = () => {
+    playFireworkSound();
     confetti({
       particleCount: 95,
       spread: 75,
@@ -25,7 +28,7 @@ export default function GiftIntro({ onOpenGift }) {
         {/* Sagittarius emblem */}
         <svg
           viewBox="0 0 64 64"
-          className="mb-6 h-12 w-12 text-[#FBBF24]"
+          className="mb-6 h-12 w-12 text-[#0284C7]"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.2"
@@ -38,11 +41,11 @@ export default function GiftIntro({ onOpenGift }) {
           <path d="M20 30l14 14" />
         </svg>
 
-        <h1 className="font-display text-4xl font-bold text-[#FEFCE8] sm:text-5xl md:text-6xl">
+        <h1 className="font-display text-4xl font-bold text-[#0C2D48] sm:text-5xl md:text-6xl">
           Có một món quà cho {RECIPIENT.shortName}
         </h1>
 
-        <p className="mt-4 max-w-md text-base leading-relaxed text-[#E2D9F3] sm:text-lg">
+        <p className="mt-4 max-w-md text-base leading-relaxed text-[#1E4E68] sm:text-lg">
           Dành riêng cho cô gái Nhân Mã ngày {RECIPIENT.displayDate}. Chạm vào hộp quà để bật nhạc và mở điều bất ngờ nhé.
         </p>
 
@@ -51,14 +54,17 @@ export default function GiftIntro({ onOpenGift }) {
           onClick={handleOpen}
           whileHover={{ scale: 1.04, y: -4 }}
           whileTap={{ scale: 0.96 }}
-          className="group relative mt-10 flex flex-col items-center gap-4 rounded-3xl border border-[#FBBF24]/35 bg-[#16193B]/80 px-10 py-8 shadow-[0_24px_60px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:border-[#FBBF24]/70"
+          className="group relative mt-10 flex flex-col items-center gap-4 rounded-3xl border border-white/80 bg-white/75 px-10 py-8 shadow-[0_24px_60px_rgba(14,116,144,0.18)] backdrop-blur-md transition-colors hover:border-[#0284C7]/50"
         >
-          <div className="animate-float-slow flex h-20 w-20 items-center justify-center rounded-2xl bg-[#FBBF24]/15 text-[#FBBF24]">
-            <Gift className="h-11 w-11" />
+          <div className="animate-float-slow flex h-32 w-32 items-center justify-center sm:h-36 sm:w-36">
+            <img
+              src={giftBoxImg}
+              alt="Hộp quà sinh nhật"
+              className="h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(14,116,144,0.18)] transition-transform duration-300 group-hover:scale-105"
+            />
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#FBBF24] px-6 py-2.5 text-sm font-semibold text-[#0B0D21] shadow-[0_8px_20px_rgba(251,191,36,0.3)] sm:text-base">
-            <Sparkles className="h-4 w-4" />
-            <span>Mở quà sinh nhật</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(2,132,199,0.28)] sm:text-base">
+            <span>Mở quà sinh nhật 🎁</span>
           </span>
         </motion.button>
       </motion.div>

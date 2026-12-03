@@ -7,35 +7,35 @@
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #0B0D21;
-    color: #FEFCE8;
+    background-color: #E0F2FE;
+    color: #0C2D48;
   }
 
   body {
     overflow-x: hidden;
-    caret-color: #FBBF24;
+    caret-color: #0284C7;
   }
 
-  /* Custom scrollbar matching Cosmic Sagittarius palette */
+  /* Custom scrollbar matching Crystal Blue palette */
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B0D21;
+    background: #E0F2FE;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(165, 180, 252, 0.25);
+    background: rgba(2, 132, 199, 0.28);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(251, 191, 36, 0.45);
+    background: rgba(2, 132, 199, 0.5);
   }
 
   :focus-visible {
-    outline: 2px solid #FBBF24;
+    outline: 2px solid #0284C7;
     outline-offset: 3px;
   }
 }
