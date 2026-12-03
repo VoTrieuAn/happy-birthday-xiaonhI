@@ -9,6 +9,7 @@ import MemoryTimeline from './components/MemoryTimeline';
 import MusicPlayer from './components/MusicPlayer';
 import StarfieldBackground from './components/StarfieldBackground';
 import WishCard from './components/WishCard';
+import WishSender from './components/WishSender';
 import { RECIPIENT } from './data/birthdayData';
 
 export default function App() {
@@ -72,6 +73,7 @@ export default function App() {
             <InteractiveCake />
             <MemoryTimeline onVideoPlay={() => musicRef.current?.stop()} />
             <WishCard />
+            <WishSender />
 
             <footer className="relative z-10 border-t border-[#0284C7]/15 py-8 text-center text-xs text-[#0369A1] sm:text-sm">
               Dành tặng {RECIPIENT.fullName} • {RECIPIENT.displayDate}

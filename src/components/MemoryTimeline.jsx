@@ -199,19 +199,39 @@ export default function MemoryTimeline({ onVideoPlay }) {
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="relative flex max-h-[72dvh] w-full items-center justify-center overflow-hidden bg-[#0C2D48]/15">
+              <motion.div
+                key={activePhoto.id}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.25}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -55) {
+                    playPhotoSwitchSound('next');
+                    setSelectedIndex((prev) => (prev + 1) % MEMORIES.length);
+                  } else if (info.offset.x > 55) {
+                    playPhotoSwitchSound('prev');
+                    setSelectedIndex((prev) => (prev - 1 + MEMORIES.length) % MEMORIES.length);
+                  }
+                }}
+                initial={{ opacity: 0.5 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.22 }}
+                className="relative flex max-h-[72dvh] w-full cursor-grab touch-pan-y items-center justify-center overflow-hidden bg-[#0C2D48]/15 active:cursor-grabbing"
+              >
                 <img
                   src={activePhoto.src}
                   alt=""
                   aria-hidden="true"
+                  draggable={false}
                   className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl saturate-125"
                 />
                 <img
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  className="relative z-10 max-h-[72dvh] w-full object-contain"
+                  draggable={false}
+                  className="relative z-10 max-h-[72dvh] w-full select-none object-contain"
                 />
-              </div>
+              </motion.div>
 
               <div className="flex items-center justify-center gap-3 p-4">
                 <button

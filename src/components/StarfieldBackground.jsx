@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 function generateSparkles(count) {
@@ -12,17 +13,31 @@ function generateSparkles(count) {
   }));
 }
 
+function generatePetals(count) {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    left: (i * 19 + 7) % 96,
+    duration: 11 + (i % 4) * 2.5,
+    delay: i * 1.4,
+    sway: (i % 2 === 0 ? 1 : -1) * (24 + (i % 3) * 14),
+    size: 12 + (i % 3) * 4,
+    pink: i % 2 === 0,
+  }));
+}
+
 export default function StarfieldBackground() {
   const [sparkles, setSparkles] = useState(() => generateSparkles(36));
+  const [petals, setPetals] = useState(() => generatePetals(8));
 
   useEffect(() => {
-    const updateCount = () => {
+    const updateCounts = () => {
       const isSmall = window.innerWidth < 640;
       setSparkles(generateSparkles(isSmall ? 24 : 46));
+      setPetals(generatePetals(isSmall ? 5 : 9));
     };
-    updateCount();
-    window.addEventListener('resize', updateCount);
-    return () => window.removeEventListener('resize', updateCount);
+    updateCounts();
+    window.addEventListener('resize', updateCounts);
+    return () => window.removeEventListener('resize', updateCounts);
   }, []);
 
   return (
@@ -70,6 +85,62 @@ export default function StarfieldBackground() {
             animation: `twinkle ${sparkle.duration}s ease-in-out ${sparkle.delay}s infinite`,
           }}
         />
+      ))}
+
+      {/* Occasional shooting stars */}
+      {[0, 1].map((idx) => (
+        <motion.div
+          key={`shooting-${idx}`}
+          initial={{ x: '-15vw', y: `${12 + idx * 24}vh`, opacity: 0 }}
+          animate={{
+            x: ['0vw', '115vw'],
+            y: [`${10 + idx * 20}vh`, `${34 + idx * 22}vh`],
+            opacity: [0, 0.95, 0.95, 0],
+          }}
+          transition={{
+            duration: 2.2,
+            delay: idx === 0 ? 3.5 : 10.5,
+            repeat: Infinity,
+            repeatDelay: 9,
+            ease: 'easeOut',
+          }}
+          className="absolute left-0 top-0 h-[2px] w-24 rotate-[16deg] rounded-full bg-gradient-to-r from-transparent via-white to-[#FBBF24] shadow-[0_0_10px_rgba(255,255,255,0.9)]"
+        />
+      ))}
+
+      {/* Gentle falling blossoms (Nghich Thuy Han atmosphere) */}
+      {petals.map((petal) => (
+        <motion.svg
+          key={`petal-${petal.id}`}
+          viewBox="0 0 24 24"
+          style={{
+            left: `${petal.left}%`,
+            top: '-30px',
+            width: `${petal.size}px`,
+            height: `${petal.size}px`,
+          }}
+          initial={{ y: 0, x: 0, rotate: 0, opacity: 0 }}
+          animate={{
+            y: ['0vh', '110vh'],
+            x: [0, petal.sway, -petal.sway * 0.5, petal.sway * 0.4],
+            rotate: [0, 140, 280],
+            opacity: [0, 0.78, 0.78, 0],
+          }}
+          transition={{
+            duration: petal.duration,
+            delay: petal.delay,
+            repeat: Infinity,
+            ease: 'linear',
+          }}
+          className="absolute"
+          fill="none"
+        >
+          <path
+            d="M12 2C15.5 6.5 19 10.5 17 16C15.5 20 12 22 12 22C12 22 8.5 20 7 16C5 10.5 8.5 6.5 12 2Z"
+            fill={petal.pink ? '#FDA4AF' : '#FFFFFF'}
+            fillOpacity="0.82"
+          />
+        </motion.svg>
       ))}
     </div>
   );

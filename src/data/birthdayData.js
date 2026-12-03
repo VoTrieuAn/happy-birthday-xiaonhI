@@ -134,3 +134,9 @@ export const WISH_LETTER = {
   ],
   signature: 'Chúc mừng sinh nhật thật vui vẻ!',
 };
+
+/**
+ * (Tùy chọn) Cấu hình biến môi trường VITE_FORMSPREE_ENDPOINT trong file .env
+ * (hoặc Environment Variables trên Vercel) để gửi điều ước về email của bạn.
+ */
+export const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || '';
