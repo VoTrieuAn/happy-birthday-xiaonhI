@@ -3,6 +3,29 @@ import { ChevronLeft, ChevronRight, Film, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MEMORIES, MEMORY_VIDEOS } from '../data/birthdayData';
 
+function LazyMemoryImage({ src, alt }) {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div
+      className={`relative w-full overflow-hidden rounded-xl bg-[#E0F2FE] ${
+        loaded ? '' : 'min-h-[220px] animate-pulse bg-[#BAE6FD]/60'
+      }`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        className={`block h-auto w-full transition-all duration-500 group-hover:scale-[1.03] ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
+  );
+}
+
 export default function MemoryTimeline({ onVideoPlay }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const boostedVideosRef = useRef(new WeakMap());
@@ -79,14 +102,7 @@ export default function MemoryTimeline({ onVideoPlay }) {
             style={{ rotate: `${item.tilt}deg` }}
             className="group flex w-full break-inside-avoid flex-col rounded-2xl border border-white/90 bg-white/95 p-3 pb-5 text-left shadow-[0_18px_40px_rgba(14,116,144,0.16)] transition-shadow hover:shadow-[0_24px_50px_rgba(2,132,199,0.24)]"
           >
-            <div className="w-full overflow-hidden rounded-xl bg-[#E0F2FE]">
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </div>
+            <LazyMemoryImage src={item.src} alt={item.alt} />
           </motion.button>
         ))}
       </div>

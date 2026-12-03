@@ -16,6 +16,8 @@ export default function WishCard() {
               <img
                 src={birthdayLetterImg}
                 alt="Thư chúc mừng sinh nhật"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(225,29,72,0.16)]"
               />
             </div>

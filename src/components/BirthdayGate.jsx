@@ -32,7 +32,8 @@ export default function BirthdayGate({ onUnlock }) {
     if (isCorrectName && !isCorrectDate) {
       setErrorMsg(GATE_MESSAGES.wrongDate);
     } else if (!isCorrectName && isCorrectDate) {
-      setErrorMsg(GATE_MESSAGES.wrongName);
+      const isPartialNhi = !normalizedName || normalizedName.includes('nhi');
+      setErrorMsg(isPartialNhi ? GATE_MESSAGES.wrongName : GATE_MESSAGES.stranger);
     } else {
       setErrorMsg(GATE_MESSAGES.stranger);
     }

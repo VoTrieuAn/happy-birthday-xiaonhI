@@ -60,6 +60,7 @@ export default function GiftIntro({ onOpenGift }) {
             <img
               src={giftBoxImg}
               alt="Hộp quà sinh nhật"
+              decoding="async"
               className="h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(14,116,144,0.18)] transition-transform duration-300 group-hover:scale-105"
             />
           </div>
