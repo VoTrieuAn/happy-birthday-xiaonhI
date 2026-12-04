@@ -1,38 +1,7 @@
-import confetti from 'canvas-confetti';
 import { PartyPopper } from 'lucide-react';
-import { playFireworkSound } from '../utils/fireworkSound';
+import { launchFireworks } from '../utils/fireworkSound';
 
 export default function FireworkButton() {
-  const launchFireworks = () => {
-    playFireworkSound();
-    const colors = ['#FB7185', '#FB923C', '#FBBF24', '#34D399', '#38BDF8', '#818CF8', '#C084FC'];
-
-    confetti({
-      particleCount: 65,
-      angle: 60,
-      spread: 60,
-      origin: { x: 0.08, y: 0.85 },
-      colors,
-    });
-
-    confetti({
-      particleCount: 65,
-      angle: 120,
-      spread: 60,
-      origin: { x: 0.92, y: 0.85 },
-      colors,
-    });
-
-    setTimeout(() => {
-      confetti({
-        particleCount: 80,
-        spread: 95,
-        origin: { x: 0.5, y: 0.45 },
-        colors,
-      });
-    }, 180);
-  };
-
   return (
     <button
       type="button"

@@ -11,6 +11,7 @@ import StarfieldBackground from './components/StarfieldBackground';
 import WishCard from './components/WishCard';
 import WishSender from './components/WishSender';
 import { RECIPIENT } from './data/birthdayData';
+import { launchFireworks } from './utils/fireworkSound';
 
 export default function App() {
   const [stage, setStage] = useState('gate'); // 'gate' | 'gift' | 'celebration'
@@ -18,6 +19,7 @@ export default function App() {
 
   const handleUnlock = () => {
     setStage('gift');
+    launchFireworks();
   };
 
   const handleOpenGift = () => {

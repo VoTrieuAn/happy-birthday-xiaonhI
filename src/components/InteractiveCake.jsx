@@ -178,7 +178,7 @@ export default function InteractiveCake() {
             className="space-y-4"
           >
             <div className="mx-auto inline-flex items-center gap-2 rounded-2xl border border-[#0284C7]/30 bg-[#E0F2FE] px-5 py-3 text-sm font-medium text-[#0C2D48] sm:text-base">
-              <span>Điều ước đã được gửi lên bầu trời rồi nhé! ❤️</span>
+              <span>Điều ước đã được gửi lên bầu trời ❤️</span>
             </div>
             <div>
               <button
