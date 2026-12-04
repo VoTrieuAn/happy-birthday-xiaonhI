@@ -263,7 +263,7 @@ export default function MemoryTimeline({ onVideoPlay }) {
                 </AnimatePresence>
               </div>
 
-              <div className="flex items-center justify-center gap-3 p-4">
+              <div className="hidden items-center justify-center gap-3 p-4 lg:flex">
                 <button
                   type="button"
                   aria-label="Ảnh trước"
