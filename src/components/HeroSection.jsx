@@ -57,6 +57,34 @@ export default function HeroSection() {
         ))}
       </div>
 
+      {/* Rising "05" (left) and "12" (right) flanking numbers */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ y: 90, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute top-36 left-4 z-0 select-none sm:top-1/2 sm:left-8 sm:-translate-y-1/2 lg:left-24"
+      >
+        <span className="font-display animate-float-slow block text-5xl font-bold text-[#0284C7]/20 drop-shadow-[0_8px_24px_rgba(255,255,255,0.65)] sm:text-8xl lg:text-9xl">
+          05
+        </span>
+      </motion.div>
+
+      <motion.div
+        aria-hidden="true"
+        initial={{ y: 90, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute top-36 right-4 z-0 select-none sm:top-1/2 sm:right-8 sm:-translate-y-1/2 lg:right-24"
+      >
+        <span
+          className="font-display animate-float-slow block text-5xl font-bold text-[#0284C7]/20 drop-shadow-[0_8px_24px_rgba(255,255,255,0.65)] sm:text-8xl lg:text-9xl"
+          style={{ animationDelay: '1.2s' }}
+        >
+          12
+        </span>
+      </motion.div>
+
       {/* Sagittarius constellation SVG */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}

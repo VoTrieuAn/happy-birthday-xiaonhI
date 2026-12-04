@@ -18,7 +18,7 @@ export const RECIPIENT = {
   fullName: 'Nguyễn Yến Nhi',
   shortName: 'Yến Nhi',
   birthDate: '2005-12-05', // Định dạng YYYY-MM-DD khớp với <input type="date" />
-  displayDate: '05.12.2005',
+  displayDate: '05.12',
   zodiac: 'Nhân Mã',
   heroSubtitle:
     'Cô gái tri kỉ của tôi trong Nghịch Thủy Hàn hãy luôn rạng rỡ, tự do và hết mình với từng khoảnh khắc tuổi trẻ không chỉ trong game mà còn ở ngoài cuộc sống nữa nhé.',
@@ -127,10 +127,10 @@ export const MEMORY_VIDEOS = [
 export const WISH_LETTER = {
   title: 'Gửi Nguyễn Yến Nhi,',
   paragraphs: [
-    'Chúc mừng sinh nhật cô gái Nhân Mã tháng 12! Cảm ơn vì sự xuất hiện của Nhi đã mang đến một làn gió mới cho những buổi chơi game của đứa lười như tôi — vừa là điều may mắn, vừa là động lực giúp bản thân chăm chỉ online hơn để đỡ bị mấy ông chú dí KPI nữa.',
+    'Chúc mừng sinh nhật cô gái Nhân Mã tháng 12! Cảm ơn vì sự xuất hiện của Nhi đã mang đến một làn gió mới cho những buổi chơi game chung đó là điều may mắn.',
     'Bước sang tuổi mới, chúc Nhi luôn thật nhiều sức khỏe, giữ mãi nét vui tươi, rạng rỡ như bây giờ, đi đấn đâu cũng gặp điều may mắn và lúc nào cũng thấy bình yên, hạnh phúc.',
     'Mong rằng mọi dự định Nhi ấp ủ sẽ đều nở hoa rực rỡ, mỗi ngày trôi qua đều có lý do để mỉm cười thật tươi.',
-    'Lời thú tội, món quà này tôi chuẩn bị cũng khá vội do thời gian khá gấp nên không thể tránh sẽ có những sai sót, mong rằng Nhi sẽ bỏ qua và thích nó nhé. Sinh nhật vui vẻ!'
+    'Lời thú tội, món quà này anh chuẩn bị cũng khá vội do thời gian khá gấp nên không thể tránh sẽ có những sai sót, mong rằng Nhi sẽ bỏ qua và thích nó nhé. Sinh nhật vui vẻ!'
   ],
   signature: 'Chúc mừng sinh nhật thật vui vẻ!',
 };
