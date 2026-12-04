@@ -42,6 +42,124 @@ const SLIDE_VARIANTS = {
   }),
 };
 
+const SOFT_EDGE_MASK = {
+  WebkitMaskImage:
+    'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%)',
+  WebkitMaskComposite: 'source-in',
+  maskImage:
+    'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%)',
+  maskComposite: 'intersect',
+};
+
+const DECK_CARD_VARIANTS = {
+  exit: (dir) => ({
+    x: dir > 0 ? -320 : 320,
+    rotate: dir > 0 ? -14 : 14,
+    opacity: 0,
+    transition: { duration: 0.24, ease: 'easeIn' },
+  }),
+};
+
+function MobileCardDeck({ onOpenPhoto }) {
+  const [[deckIndex, exitDir], setDeck] = useState([0, 1]);
+  const draggedRef = useRef(false);
+
+  const total = MEMORIES.length;
+  // Visible stack: front card (0), middle (1), back (2)
+  const visibleOffsets = [2, 1, 0];
+
+  const handleSwipe = (dir) => {
+    playPhotoSwitchSound(dir > 0 ? 'next' : 'prev');
+    setDeck(([prev]) => [(prev + (dir > 0 ? 1 : -1) + total) % total, dir]);
+  };
+
+  return (
+    <div className="sm:hidden">
+      <div className="relative mx-auto h-[420px] w-full max-w-[330px]">
+        <AnimatePresence initial={false} custom={exitDir}>
+          {visibleOffsets.map((offset) => {
+            const itemIndex = (deckIndex + offset) % total;
+            const item = MEMORIES[itemIndex];
+            const isFront = offset === 0;
+
+            return (
+              <motion.div
+                key={item.id}
+                custom={exitDir}
+                variants={DECK_CARD_VARIANTS}
+                style={{ zIndex: 30 - offset }}
+                initial={
+                  isFront
+                    ? { scale: 0.94, y: 18, opacity: 0.9, rotate: -2 }
+                    : { scale: 1 - offset * 0.05, y: offset * 14, opacity: 0.85 }
+                }
+                animate={{
+                  scale: 1 - offset * 0.05,
+                  y: offset * 14,
+                  x: 0,
+                  rotate: offset === 0 ? 0 : offset === 1 ? -3 : 3,
+                  opacity: 1 - offset * 0.12,
+                }}
+                exit="exit"
+                transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                drag={isFront ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.45}
+                onDragStart={() => {
+                  draggedRef.current = true;
+                }}
+                onDragEnd={(_, { offset: dragOffset, velocity }) => {
+                  if (dragOffset.x < -55 || (dragOffset.x < -15 && velocity.x < -450)) {
+                    handleSwipe(1);
+                  } else if (dragOffset.x > 55 || (dragOffset.x > 15 && velocity.x > 450)) {
+                    handleSwipe(-1);
+                  }
+                  setTimeout(() => {
+                    draggedRef.current = false;
+                  }, 80);
+                }}
+                onClick={() => {
+                  if (isFront && !draggedRef.current) {
+                    onOpenPhoto(itemIndex);
+                  }
+                }}
+                className={`absolute inset-x-0 top-0 flex h-[380px] flex-col items-center justify-center rounded-2xl border border-white/95 bg-white p-3 pb-5 shadow-[0_18px_40px_rgba(14,116,144,0.2)] ${
+                  isFront ? 'cursor-grab touch-pan-y active:cursor-grabbing' : 'pointer-events-none'
+                }`}
+              >
+                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-[#0C2D48]/15">
+                  <img
+                    src={item.src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-80 blur-2xl saturate-125"
+                  />
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    style={SOFT_EDGE_MASK}
+                    className="relative z-10 max-h-full max-w-full select-none object-contain"
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
+      <p className="mt-4 text-center text-xs font-medium text-[#0369A1]">
+        {deckIndex + 1} / {total} • Vuốt trái/phải để lật ảnh hoặc chạm để phóng to
+      </p>
+    </div>
+  );
+}
+
 export default function MemoryTimeline({ onVideoPlay }) {
   const [[selectedIndex, direction], setSlide] = useState([null, 0]);
   const boostedVideosRef = useRef(new WeakMap());
@@ -118,8 +236,11 @@ export default function MemoryTimeline({ onVideoPlay }) {
         </p>
       </div>
 
-      {/* Responsive Polaroid Masonry: preserves full portrait & landscape photos without cropping */}
-      <div className="columns-1 gap-7 space-y-7 sm:columns-2 lg:columns-3 lg:gap-8 lg:space-y-8">
+      {/* Mobile Stacked Card Deck */}
+      <MobileCardDeck onOpenPhoto={openPhoto} />
+
+      {/* Tablet & Desktop Polaroid Masonry: preserves full portrait & landscape photos without cropping */}
+      <div className="hidden gap-7 space-y-7 sm:block sm:columns-2 lg:columns-3 lg:gap-8 lg:space-y-8">
         {MEMORIES.map((item, index) => (
           <motion.button
             key={item.id}
@@ -257,6 +378,7 @@ export default function MemoryTimeline({ onVideoPlay }) {
                       src={activePhoto.src}
                       alt={activePhoto.alt}
                       draggable={false}
+                      style={SOFT_EDGE_MASK}
                       className="max-h-full max-w-full select-none object-contain"
                     />
                   </motion.div>
