@@ -127,10 +127,10 @@ export const MEMORY_VIDEOS = [
 export const WISH_LETTER = {
   title: 'Gửi Nguyễn Yến Nhi,',
   paragraphs: [
-    'Chúc mừng sinh nhật cô gái Nhân Mã tháng 12! Cảm ơn vì sự xuất hiện của Nhi đã mang đến làn gió mới cho việc chơi game của An, đó là một điều may mắn và cũng là nguồn năng lượng tích cực giúp An chăm chỉ online game để không bị mấy ông chú dí kpi nữa.',
-    'Bước sang tuổi mới, chúc Nhi luôn giữ vững ngọn lửa nhiệt huyết, đôi chân không ngại khám phá những chân trời mới và trái tim luôn bình yên, hạnh phúc.',
+    'Chúc mừng sinh nhật cô gái Nhân Mã tháng 12! Cảm ơn vì sự xuất hiện của Nhi đã mang đến một làn gió mới cho những buổi chơi game của đứa lười như tôi — vừa là điều may mắn, vừa là động lực giúp bản thân chăm chỉ online hơn để đỡ bị mấy ông chú dí KPI nữa.',
+    'Bước sang tuổi mới, chúc Nhi luôn thật nhiều sức khỏe, giữ mãi nét vui tươi, rạng rỡ như bây giờ, đi đấn đâu cũng gặp điều may mắn và lúc nào cũng thấy bình yên, hạnh phúc.',
     'Mong rằng mọi dự định Nhi ấp ủ sẽ đều nở hoa rực rỡ, mỗi ngày trôi qua đều có lý do để mỉm cười thật tươi.',
-    'Lời thú tội, món quà này An chuẩn bị cũng khá vội do thời gian khá gấp nên không thể tránh sẽ có những sai sót, mong rằng Nhi sẽ bỏ qua và thích nó nhé. Sinh nhật vui vẻ!'
+    'Lời thú tội, món quà này tôi chuẩn bị cũng khá vội do thời gian khá gấp nên không thể tránh sẽ có những sai sót, mong rằng Nhi sẽ bỏ qua và thích nó nhé. Sinh nhật vui vẻ!'
   ],
   signature: 'Chúc mừng sinh nhật thật vui vẻ!',
 };

@@ -26,7 +26,7 @@ export default function WishCard() {
               Một lá thư nhỏ cho {RECIPIENT.shortName}
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[#1E4E68] sm:text-base">
-              Lời chúc chân thành An gửi tặng đến người bạn tri kỉ trong game.
+              Lời chúc chân thành gửi tặng đến người bạn tri kỉ trong game.
             </p>
             <button
               type="button"
